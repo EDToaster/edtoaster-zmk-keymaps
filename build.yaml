@@ -25,5 +25,17 @@ include:
   - board: nice_nano
     shield: corne_right
 
+  # Corne on nice!nano clones with a missing or faulty 32.768 kHz crystal:
+  # use the nRF52840's internal RC oscillator (calibrated) for the BLE clock.
+  - board: nice_nano
+    shield: corne_left
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_CLOCK_CONTROL_NRF_K32SRC_RC=y
+    artifact-name: corne_left-rc_clock-nice_nano-zmk
+  - board: nice_nano
+    shield: corne_right
+    cmake-args: -DCONFIG_CLOCK_CONTROL_NRF_K32SRC_RC=y
+    artifact-name: corne_right-rc_clock-nice_nano-zmk
+
   - board: nice_nano
     shield: settings_reset
